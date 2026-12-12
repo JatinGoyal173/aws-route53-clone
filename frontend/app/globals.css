@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+:root {
+  --aws-navy: #232f3e;
+  --aws-navy-dark: #161e2d;
+  --aws-navy-hover: #2d3c4e;
+  --aws-orange: #ec7211;
+  --aws-orange-hover: #dd6b10;
+  --aws-blue: #0972d3;
+  --aws-blue-hover: #033160;
+  --aws-bg: #f2f3f3;
+  --aws-surface: #ffffff;
+  --aws-surface-alt: #fafafa;
+  --aws-border: #d5dbdb;
+  --aws-border-subtle: #e9ebed;
+  --aws-text: #16191f;
+  --aws-text-secondary: #5f6b7a;
+  --aws-text-muted: #687078;
+  --aws-row-selected: #f2f8fd;
+  --aws-row-hover: #f7f9fa;
+  --aws-input-bg: #ffffff;
+}
+
+html.dark {
+  --aws-navy: #161e2d;
+  --aws-navy-dark: #0f141e;
+  --aws-navy-hover: #232f3e;
+  --aws-orange: #ec7211;
+  --aws-orange-hover: #ff9900;
+  --aws-blue: #539fe5;
+  --aws-blue-hover: #7bb8f0;
+  --aws-bg: #0f1b2a;
+  --aws-surface: #161e2d;
+  --aws-surface-alt: #1b2538;
+  --aws-border: #414d5c;
+  --aws-border-subtle: #2a3444;
+  --aws-text: #d1d5db;
+  --aws-text-secondary: #9ba7b6;
+  --aws-text-muted: #8d99a7;
+  --aws-row-selected: #16293d;
+  --aws-row-hover: #1d293b;
+  --aws-input-bg: #0f1b2a;
+}
+
+body {
+  background-color: var(--aws-bg);
+  color: var(--aws-text);
+  font-family: "Amazon Ember", "Helvetica Neue", Roboto, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+/* AWS Cloudscape-style focus ring */
+*:focus-visible {
+  outline: 2px solid var(--aws-blue);
+  outline-offset: 1px;
+}
