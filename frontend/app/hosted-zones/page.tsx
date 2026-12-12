@@ -164,7 +164,6 @@ export default function HostedZonesPage() {
       ]}
     >
       <div className="space-y-4">
-        {/* Page Header */}
         <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
           <div>
             <h1 className="text-[22px] font-bold">
@@ -180,9 +179,7 @@ export default function HostedZonesPage() {
           </div>
         </div>
 
-        {/* Cloudscape Table Container Card */}
         <div className="bg-[var(--aws-surface)] border border-[var(--aws-border)] rounded-lg shadow-sm overflow-hidden">
-          {/* Action Toolbar */}
           <div className="px-4 py-3 border-b border-[var(--aws-border-subtle)] flex flex-wrap items-center justify-between gap-3">
             <h2 className="text-[16px] font-bold">
               Hosted zones ({total})
@@ -222,7 +219,6 @@ export default function HostedZonesPage() {
             </div>
           </div>
 
-          {/* Search, Filter & Pagination Bar */}
           <div className="px-4 py-2.5 border-b border-[var(--aws-border-subtle)] flex flex-wrap items-center justify-between gap-3 bg-[var(--aws-surface-alt)]">
             <div className="flex items-center gap-2 flex-wrap flex-1 min-w-[260px]">
               <div className="relative flex-1 max-w-md min-w-[200px]">
@@ -264,7 +260,6 @@ export default function HostedZonesPage() {
               </select>
             </div>
 
-            {/* Pagination Controls */}
             <div className="flex items-center gap-3 text-[13px]">
               <div className="flex items-center gap-1">
                 <button
@@ -305,7 +300,6 @@ export default function HostedZonesPage() {
             </div>
           </div>
 
-          {/* Table */}
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-[13px]">
               <thead>

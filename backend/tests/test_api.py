@@ -17,18 +17,15 @@ def test_auth_and_session_persistence():
     with tempfile.TemporaryDirectory() as tmp:
         client = _setup_test_client(tmp)
 
-        # Unauthenticated request rejected
         resp = client.get("/api/hosted-zones")
         assert resp.status_code == 401
 
-        # Wrong password for seeded demo user
         bad_login = client.post(
             "/api/auth/login",
             json={"email": "demo@aws-route53.local", "password": "wrong", "auth_type": "iam"},
         )
         assert bad_login.status_code == 401
 
-        # Valid demo login
         login = client.post(
             "/api/auth/login",
             json={"email": "demo@aws-route53.local", "password": "route53demo", "auth_type": "iam"},
@@ -41,7 +38,6 @@ def test_auth_and_session_persistence():
         assert me.status_code == 200
         assert me.json()["email"] == "demo@aws-route53.local"
 
-        # Logout invalidates session
         logout = client.post("/api/auth/logout", headers=headers)
         assert logout.status_code == 200
         assert client.get("/api/auth/me", headers=headers).status_code == 401
@@ -56,17 +52,14 @@ def test_hosted_zones_crud_and_bulk_delete():
         )
         headers = {"Authorization": f"Bearer {login.json()['token']}"}
 
-        # Seeded zones exist
         list_resp = client.get("/api/hosted-zones", headers=headers)
         assert list_resp.status_code == 200
         assert list_resp.json()["total"] == 3
 
-        # Search filter
         search_resp = client.get("/api/hosted-zones?search=internal", headers=headers)
         assert search_resp.json()["total"] == 1
         assert search_resp.json()["items"][0]["zone_type"] == "Private"
 
-        # Create zone
         create_resp = client.post(
             "/api/hosted-zones",
             headers=headers,
@@ -80,9 +73,8 @@ def test_hosted_zones_crud_and_bulk_delete():
         assert create_resp.status_code == 201
         created = create_resp.json()
         zone_id = created["id"]
-        assert created["record_count"] == 2  # Default NS + SOA
+        assert created["record_count"] == 2
 
-        # Update zone
         upd_resp = client.put(
             f"/api/hosted-zones/{zone_id}",
             headers=headers,
@@ -91,12 +83,10 @@ def test_hosted_zones_crud_and_bulk_delete():
         assert upd_resp.status_code == 200
         assert upd_resp.json()["description"] == "Updated college test zone"
 
-        # Delete single zone
         del_resp = client.delete(f"/api/hosted-zones/{zone_id}", headers=headers)
         assert del_resp.status_code == 200
         assert client.get(f"/api/hosted-zones/{zone_id}", headers=headers).status_code == 404
 
-        # Bulk delete two seeded zones
         z_ids = [z["id"] for z in client.get("/api/hosted-zones", headers=headers).json()["items"][:2]]
         bulk = client.post("/api/hosted-zones/bulk-delete", headers=headers, json={"zone_ids": z_ids})
         assert bulk.status_code == 200
@@ -141,7 +131,6 @@ def test_dns_records_all_types_and_bind_import_export():
             assert r.status_code == 201, f"Failed for {rtype}: {r.text}"
             created_ids.append(r.json()["id"])
 
-        # Invalid IPv4 rejected
         bad = client.post(
             f"/api/hosted-zones/{zone_id}/records",
             headers=headers,
@@ -149,7 +138,6 @@ def test_dns_records_all_types_and_bind_import_export():
         )
         assert bad.status_code == 422
 
-        # Update record
         upd = client.put(
             f"/api/hosted-zones/{zone_id}/records/{created_ids[0]}",
             headers=headers,
@@ -164,7 +152,6 @@ def test_dns_records_all_types_and_bind_import_export():
         assert upd.status_code == 200
         assert upd.json()["ttl"] == 60
 
-        # Export JSON & BIND
         exp_json = client.get(f"/api/hosted-zones/{zone_id}/export?format=json", headers=headers)
         assert exp_json.status_code == 200
         assert len(exp_json.json()["records"]) >= 11
@@ -173,7 +160,6 @@ def test_dns_records_all_types_and_bind_import_export():
         assert exp_bind.status_code == 200
         assert "$ORIGIN records-test.org." in exp_bind.text
 
-        # Import BIND
         bind_sample = """
 $TTL 600
 cdn 300 IN CNAME d111111abcdef8.cloudfront.net.
@@ -187,7 +173,6 @@ status IN A 203.0.113.55
         assert imp.status_code == 200
         assert imp.json()["imported_count"] == 2
 
-        # Bulk delete
         bulk_del = client.post(
             f"/api/hosted-zones/{zone_id}/records/bulk-delete",
             headers=headers,

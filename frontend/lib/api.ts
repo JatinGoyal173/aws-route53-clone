@@ -44,7 +44,6 @@ async function apiRequest<T>(
         message = errBody.detail[0].msg;
       }
     } catch {
-      // Ignore JSON parse failure
     }
     throw new Error(message);
   }

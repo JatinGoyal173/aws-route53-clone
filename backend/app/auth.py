@@ -11,7 +11,6 @@ SESSION_TTL_DAYS = 7
 
 
 def create_session_for_login(email: str, password: str, auth_type: str, account_id: str) -> tuple[str, UserResponse]:
-    """Authenticate an existing user or provision a local mocked AWS user session."""
     normalized_email = email.strip().lower()
     conn = get_connection()
     try:

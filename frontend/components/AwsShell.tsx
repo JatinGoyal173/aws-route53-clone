@@ -135,10 +135,8 @@ export default function AwsShell({ breadcrumbs, children }: AwsShellProps) {
 
   return (
     <div className="min-h-screen flex flex-col bg-[var(--aws-bg)] text-[var(--aws-text)]">
-      {/* Top AWS Global Navigation Header */}
       <header className="h-[44px] bg-[var(--aws-navy)] text-white flex items-center justify-between px-3 border-b border-[#111824] select-none sticky top-0 z-40">
         <div className="flex items-center gap-3 min-w-0">
-          {/* AWS Logo */}
           <Link
             href="/hosted-zones"
             className="flex items-center gap-1.5 px-1.5 py-1 rounded hover:bg-[var(--aws-navy-hover)] shrink-0"
@@ -174,7 +172,6 @@ export default function AwsShell({ breadcrumbs, children }: AwsShellProps) {
             </svg>
           </Link>
 
-          {/* Services Menu */}
           <div className="relative">
             <button
               type="button"
@@ -226,7 +223,6 @@ export default function AwsShell({ breadcrumbs, children }: AwsShellProps) {
             )}
           </div>
 
-          {/* Global Console Search */}
           <div className="relative hidden sm:block w-64 md:w-96">
             <div className="flex items-center bg-[#161e2d] border border-[#4b5868] rounded px-2.5 py-1 focus-within:border-[#ff9900]">
               <svg
@@ -286,9 +282,7 @@ export default function AwsShell({ breadcrumbs, children }: AwsShellProps) {
           </div>
         </div>
 
-        {/* Right Global Bar Controls */}
         <div className="flex items-center gap-1.5 text-[13px]">
-          {/* Keyboard shortcuts / Help */}
           <button
             type="button"
             onClick={() => setShortcutsOpen(true)}
@@ -302,7 +296,6 @@ export default function AwsShell({ breadcrumbs, children }: AwsShellProps) {
             </svg>
           </button>
 
-          {/* Notifications */}
           <div className="relative">
             <button
               type="button"
@@ -327,7 +320,6 @@ export default function AwsShell({ breadcrumbs, children }: AwsShellProps) {
             )}
           </div>
 
-          {/* Settings (Dark Mode) */}
           <div className="relative">
             <button
               type="button"
@@ -366,12 +358,10 @@ export default function AwsShell({ breadcrumbs, children }: AwsShellProps) {
             )}
           </div>
 
-          {/* Global Region Indicator */}
           <div className="hidden md:flex items-center gap-1 px-2 py-1 text-[13px] text-slate-200 border-l border-slate-700 pl-2.5">
             <span>Global</span>
           </div>
 
-          {/* Account Menu */}
           <div className="relative border-l border-slate-700 pl-1.5">
             <button
               type="button"
@@ -435,9 +425,7 @@ export default function AwsShell({ breadcrumbs, children }: AwsShellProps) {
         </div>
       </header>
 
-      {/* Main Console Body: Left Sidebar + Workspace */}
       <div className="flex flex-1 min-h-0">
-        {/* Left Route 53 Navigation Drawer */}
         {sidebarOpen ? (
           <aside className="w-[235px] shrink-0 bg-[var(--aws-surface)] border-r border-[var(--aws-border)] flex flex-col">
             <div className="flex items-center justify-between px-4 py-3.5 border-b border-[var(--aws-border-subtle)]">
@@ -513,9 +501,7 @@ export default function AwsShell({ breadcrumbs, children }: AwsShellProps) {
           </div>
         )}
 
-        {/* Main Content Pane */}
         <main className="flex-1 min-w-0 flex flex-col">
-          {/* Breadcrumbs */}
           <div className="px-6 py-2.5 text-[13px] flex items-center flex-wrap gap-1.5 border-b border-[var(--aws-border-subtle)] bg-[var(--aws-surface)]">
             {breadcrumbs.map((crumb, i) => (
               <React.Fragment key={i}>
@@ -538,7 +524,6 @@ export default function AwsShell({ breadcrumbs, children }: AwsShellProps) {
             ))}
           </div>
 
-          {/* Flashbar Notifications */}
           {flashes.length > 0 && (
             <div className="px-6 pt-4 space-y-2">
               {flashes.map((f) => {
@@ -576,7 +561,6 @@ export default function AwsShell({ breadcrumbs, children }: AwsShellProps) {
         </main>
       </div>
 
-      {/* Keyboard Shortcuts Modal */}
       {shortcutsOpen && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
           <div className="bg-[var(--aws-surface)] border border-[var(--aws-border)] rounded-lg shadow-2xl max-w-md w-full p-5">

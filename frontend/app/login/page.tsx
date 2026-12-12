@@ -50,7 +50,6 @@ export default function LoginPage() {
 
   return (
     <div className="min-h-screen flex flex-col justify-between bg-[var(--aws-surface)] text-[var(--aws-text)]">
-      {/* Minimal AWS Sign-in Top Header */}
       <header className="px-6 py-4 border-b border-[var(--aws-border-subtle)] flex items-center justify-between">
         <div className="flex items-center gap-2">
           <svg viewBox="0 0 64 38" className="h-7 w-11" aria-hidden="true">
@@ -87,7 +86,6 @@ export default function LoginPage() {
         </div>
       </header>
 
-      {/* Center Sign-In Card */}
       <div className="flex-1 flex items-center justify-center px-4 py-10 bg-[var(--aws-bg)]">
         <div className="w-full max-w-md bg-[var(--aws-surface)] border border-[var(--aws-border)] rounded-lg shadow-sm p-7">
           <h1 className="text-[22px] font-bold mb-1">Sign in</h1>
@@ -102,7 +100,6 @@ export default function LoginPage() {
           )}
 
           <form onSubmit={handleSubmit} className="space-y-4 text-[13px]">
-            {/* Identity Type Radio Cards */}
             <div className="space-y-2">
               <label
                 className={`flex items-start gap-2.5 p-3 rounded border cursor-pointer ${
@@ -199,7 +196,6 @@ export default function LoginPage() {
             </button>
           </form>
 
-          {/* Demo Helper Box */}
           <div className="mt-5 p-3 rounded border border-[var(--aws-border-subtle)] bg-[var(--aws-surface-alt)] text-xs space-y-1">
             <div className="flex items-center justify-between">
               <span className="font-bold text-[var(--aws-text)]">

@@ -113,7 +113,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     try {
       await authApi.logout();
     } catch {
-      // Clear local session even if backend call fails
     }
     localStorage.removeItem("r53_session_token");
     setUser(null);

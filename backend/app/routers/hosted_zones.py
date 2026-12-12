@@ -154,7 +154,6 @@ def create_hosted_zone(
             ),
         )
 
-        # Seed default NS and SOA records just like AWS Route 53
         default_records = [
             (payload.domain_name, "NS", 172800, nameservers),
             (

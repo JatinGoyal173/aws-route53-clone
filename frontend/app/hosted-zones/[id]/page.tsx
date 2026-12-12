@@ -314,7 +314,6 @@ export default function HostedZoneDetailPage() {
         </div>
       ) : (
         <div className="space-y-5">
-          {/* Hosted Zone Page Header */}
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
             <div className="flex items-center gap-2.5 flex-wrap">
               <h1 className="text-[22px] font-bold">{zone.domain_name}</h1>
@@ -376,7 +375,6 @@ export default function HostedZoneDetailPage() {
             </div>
           </div>
 
-          {/* Collapsible Hosted Zone Details Card */}
           <div className="bg-[var(--aws-surface)] border border-[var(--aws-border)] rounded-lg shadow-sm overflow-hidden">
             <button
               type="button"
@@ -474,7 +472,6 @@ export default function HostedZoneDetailPage() {
             )}
           </div>
 
-          {/* DNS Records Table Card */}
           <div className="bg-[var(--aws-surface)] border border-[var(--aws-border)] rounded-lg shadow-sm overflow-hidden">
             <div className="px-4 py-3 border-b border-[var(--aws-border-subtle)] flex flex-wrap items-center justify-between gap-3">
               <h2 className="text-[16px] font-bold">
@@ -532,7 +529,6 @@ export default function HostedZoneDetailPage() {
               </div>
             </div>
 
-            {/* Search, Filters & Pagination */}
             <div className="px-4 py-2.5 border-b border-[var(--aws-border-subtle)] flex flex-wrap items-center justify-between gap-3 bg-[var(--aws-surface-alt)]">
               <div className="flex items-center gap-2 flex-wrap flex-1 min-w-[260px]">
                 <div className="relative flex-1 max-w-md min-w-[200px]">
@@ -629,7 +625,6 @@ export default function HostedZoneDetailPage() {
               </div>
             </div>
 
-            {/* Records Table */}
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse text-[13px]">
                 <thead>
@@ -777,7 +772,6 @@ export default function HostedZoneDetailPage() {
         </div>
       )}
 
-      {/* Record Create / Edit Slide-Over */}
       {zone && (
         <RecordFormModal
           open={recordModalOpen}
@@ -791,7 +785,6 @@ export default function HostedZoneDetailPage() {
         />
       )}
 
-      {/* Delete Records Confirmation Modal */}
       {recordsToDelete.length > 0 && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
           <div className="bg-[var(--aws-surface)] border border-[var(--aws-border)] rounded-lg shadow-2xl max-w-md w-full overflow-hidden">
@@ -843,7 +836,6 @@ export default function HostedZoneDetailPage() {
         </div>
       )}
 
-      {/* Edit & Delete Hosted Zone Modals */}
       <EditHostedZoneModal
         zone={editZoneOpen ? zone : null}
         onClose={() => setEditZoneOpen(false)}
@@ -856,7 +848,6 @@ export default function HostedZoneDetailPage() {
         onConfirm={handleDeleteZone}
       />
 
-      {/* BIND Import Modal */}
       {zone && (
         <ImportBindModal
           open={importBindOpen}

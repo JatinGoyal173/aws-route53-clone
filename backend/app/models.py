@@ -20,7 +20,6 @@ def normalize_domain(name: str) -> str:
 
 
 def validate_record_value(record_type: str, value: str) -> str:
-    """Validate a single DNS record value according to its Route 53 record type."""
     cleaned = value.strip()
     if not cleaned:
         raise ValueError("Record value cannot be empty")

@@ -72,7 +72,6 @@ export default function CreateHostedZonePage() {
             </div>
           )}
 
-          {/* Hosted zone configuration card */}
           <div className="bg-[var(--aws-surface)] border border-[var(--aws-border)] rounded-lg shadow-sm overflow-hidden">
             <div className="px-5 py-3.5 border-b border-[var(--aws-border-subtle)]">
               <h2 className="text-[16px] font-bold">Hosted zone configuration</h2>
@@ -191,7 +190,6 @@ export default function CreateHostedZonePage() {
             </div>
           </div>
 
-          {/* Tags Card */}
           <div className="bg-[var(--aws-surface)] border border-[var(--aws-border)] rounded-lg shadow-sm overflow-hidden">
             <div className="px-5 py-3.5 border-b border-[var(--aws-border-subtle)] flex items-center justify-between">
               <div>

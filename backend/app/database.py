@@ -11,13 +11,11 @@ DEFAULT_DB_PATH = BASE_DIR / "route53.db"
 
 
 def get_db_path() -> Path:
-    """Return the configured SQLite database path."""
     env_path = os.getenv("ROUTE53_DB_PATH")
     return Path(env_path) if env_path else DEFAULT_DB_PATH
 
 
 def get_connection() -> sqlite3.Connection:
-    """Open a SQLite connection with foreign keys enabled and dict-like row access."""
     conn = sqlite3.connect(get_db_path(), check_same_thread=False)
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON;")
@@ -25,7 +23,6 @@ def get_connection() -> sqlite3.Connection:
 
 
 def hash_password(password: str, salt: str | None = None) -> str:
-    """Hash a password using PBKDF2-HMAC-SHA256 for safe local storage."""
     if salt is None:
         salt = secrets.token_hex(16)
     digest = hashlib.pbkdf2_hmac(
@@ -35,7 +32,6 @@ def hash_password(password: str, salt: str | None = None) -> str:
 
 
 def verify_password(password: str, stored_hash: str) -> bool:
-    """Verify a plaintext password against a stored salt$digest hash."""
     if "$" not in stored_hash:
         return False
     salt, expected = stored_hash.split("$", 1)
@@ -48,13 +44,11 @@ def utc_now_iso() -> str:
 
 
 def generate_zone_id() -> str:
-    """Generate an AWS Route 53 style hosted zone ID (e.g., Z04829103ABCDEF123456)."""
     alphabet = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"
     return "Z0" + "".join(secrets.choice(alphabet) for _ in range(19))
 
 
 def init_db() -> None:
-    """Create tables if they do not exist and seed initial sample data if empty."""
     conn = get_connection()
     try:
         conn.executescript(
@@ -129,7 +123,6 @@ def default_nameservers() -> list[str]:
 
 
 def seed_initial_data(conn: sqlite3.Connection) -> None:
-    """Populate a demo user and realistic hosted zones/records when database is empty."""
     existing = conn.execute("SELECT COUNT(*) AS cnt FROM users").fetchone()["cnt"]
     if existing > 0:
         return

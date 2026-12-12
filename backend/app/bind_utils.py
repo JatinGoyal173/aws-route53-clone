@@ -17,7 +17,6 @@ def _qualify_name(raw_name: str, origin: str) -> str:
 
 
 def parse_bind_zone_file(content: str, domain_name: str) -> list[dict]:
-    """Parse common BIND zone file entries into grouped Route 53 record definitions."""
     origin = domain_name.rstrip(".").lower()
     default_ttl = 300
     last_name = origin
@@ -38,7 +37,6 @@ def parse_bind_zone_file(content: str, domain_name: str) -> list[dict]:
                 origin = parts[1].rstrip(".").lower()
             continue
 
-        # Handle lines starting with whitespace inheriting previous owner name
         starts_with_space = raw_line[:1].isspace()
         tokens = line.split()
         if not tokens:
@@ -76,7 +74,6 @@ def parse_bind_zone_file(content: str, domain_name: str) -> list[dict]:
         if not rdata:
             continue
 
-        # Strip trailing dot on host targets unless TXT/CAA
         if rec_type in {"CNAME", "NS", "PTR"} and rdata.endswith("."):
             rdata = rdata.rstrip(".")
 
@@ -97,7 +94,6 @@ def parse_bind_zone_file(content: str, domain_name: str) -> list[dict]:
 
 
 def export_zone_to_bind(domain_name: str, records: list[dict]) -> str:
-    """Format a hosted zone and its DNS records into a standard BIND zone file."""
     clean_domain = domain_name.rstrip(".")
     lines = [
         f"; AWS Route 53 Export for {clean_domain}",
