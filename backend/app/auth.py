@@ -12,9 +12,13 @@ SESSION_TTL_DAYS = 7
 
 def create_session_for_login(email: str, password: str, auth_type: str, account_id: str) -> tuple[str, UserResponse]:
     normalized_email = email.strip().lower()
+    acct_clean = account_id.strip() or "1234-5678-9012"
     conn = get_connection()
     try:
-        user_row = conn.execute("SELECT * FROM users WHERE email = ?", (normalized_email,)).fetchone()
+        user_row = conn.execute(
+            "SELECT * FROM users WHERE LOWER(email) = ? OR (LOWER(display_name) = ? AND account_id = ?)",
+            (normalized_email, normalized_email, acct_clean),
+        ).fetchone()
         if user_row is not None:
             if not verify_password(password, user_row["password_hash"]):
                 raise HTTPException(
@@ -22,19 +26,22 @@ def create_session_for_login(email: str, password: str, auth_type: str, account_
                     detail="Invalid credentials. For the demo account, use password 'route53demo'.",
                 )
             user_id = user_row["id"]
+            stored_email = user_row["email"]
             display_name = user_row["display_name"]
             acct = user_row["account_id"]
-            stored_auth_type = user_row["auth_type"]
+            stored_auth_type = auth_type or user_row["auth_type"]
+            conn.execute("UPDATE users SET auth_type = ? WHERE id = ?", (stored_auth_type, user_id))
         else:
             now = utc_now_iso()
+            stored_email = normalized_email
             display_name = normalized_email.split("@")[0] or "aws-user"
-            acct = account_id.strip() or "1234-5678-9012"
+            acct = acct_clean
             cur = conn.execute(
                 """
                 INSERT INTO users (email, password_hash, display_name, account_id, auth_type, created_at)
                 VALUES (?, ?, ?, ?, ?, ?)
                 """,
-                (normalized_email, hash_password(password), display_name, acct, auth_type, now),
+                (stored_email, hash_password(password), display_name, acct, auth_type, now),
             )
             user_id = cur.lastrowid
             stored_auth_type = auth_type
@@ -49,7 +56,7 @@ def create_session_for_login(email: str, password: str, auth_type: str, account_
         conn.commit()
         return token, UserResponse(
             id=user_id,
-            email=normalized_email,
+            email=stored_email,
             display_name=display_name,
             account_id=acct,
             auth_type=stored_auth_type,
